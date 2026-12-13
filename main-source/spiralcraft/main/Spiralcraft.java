@@ -360,6 +360,7 @@ public class Spiralcraft
       }
       try
       {
+        int status=0;
         Method mainMethod=
           mainClass.getMethod("exec",new Class<?>[] {String[].class});
         if (mainMethod!=null)
@@ -371,7 +372,10 @@ public class Spiralcraft
           { 
             Thread.currentThread().setContextClassLoader(classLoader);
             disposableContext.getMethod("push").invoke(null);
-            mainMethod.invoke(null,new Object[] {args});
+            Object ret=mainMethod.invoke(null,new Object[] {args});
+            if (ret instanceof Integer)
+            { status=((Integer) ret).intValue();
+            }
           }
           finally
           { 
@@ -381,7 +385,7 @@ public class Spiralcraft
           }
         }
         mainMethod=null;
-        return 0;
+        return status;
       }
       catch (InvocationTargetException x)
       { 

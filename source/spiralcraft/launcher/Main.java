@@ -82,22 +82,25 @@ public class Main
    * Standard entry point
    * 
    * @param args
+   * @return The process exit status: 0, or 1 if the launch failed
    * @throws Throwable
    */
-  public static void exec(final String[] args)
+  public static int exec(final String[] args)
     throws Throwable
   {
     DisposableContext.push();
     try
-    { execInContext(args);
+    { return execInContext(args);
     }
     finally
     { DisposableContext.pop();
     }
   }
   
-  private static void execInContext(final String[] args)
+  private static int execInContext(final String[] args)
   {
+    final int[] status=new int[] {0};
+
     if (Spiralcraft.DEBUG)
     { 
       print
@@ -215,10 +218,19 @@ public class Main
               
             }
             catch (ContextualException x)
-            { x.printStackTrace(ExecutionContext.getInstance().err());
+            { 
+              status[0]=1;
+              x.printStackTrace(ExecutionContext.getInstance().err());
             }
             catch (LaunchException x)
-            { x.printStackTrace(ExecutionContext.getInstance().err());
+            { 
+              status[0]=1;
+              x.printStackTrace(ExecutionContext.getInstance().err());
+            }
+            catch (RuntimeException x)
+            { 
+              status[0]=1;
+              x.printStackTrace(ExecutionContext.getInstance().err());
             }
             finally
             { contextResourceMap.pop();
@@ -236,7 +248,7 @@ public class Main
       //   throw exceptions if they try to load classes past this point
       applicationManager.shutdown();
     }
-    
+    return status[0];
   }
   
   private static final void print(String message)
