@@ -16,6 +16,26 @@
     <detail>
 
       <scm:Change>
+        <revision>-dev21
+        </revision>
+    
+        <notes>
+          <scm:Note>Return meaningful status codes from the process
+          </scm:Note>
+        </notes>
+        
+        <path>/
+        </path>
+        
+        <resources>
+          <URI>source/spiralcraft/launcher/Main.java
+          </URI>
+          <URI>main-source/spiralcraft/main/Spiralcraft.java
+          </URI>
+        </resources>
+      </scm:Change>
+
+      <scm:Change>
         <revision>-dev20
         </revision>
     
